@@ -2,10 +2,11 @@
 .journey{position:relative;background:#001526}
 .dive,.passage,.distance,.flight,.lesson-film,.studio{display:none}
 html.travelling .journey{isolation:isolate}
-.travelling .pinboard{position:sticky;top:var(--offset,0px);min-height:100dvh;overflow:clip;isolation:isolate}
-.travelling .cover{min-height:max(56.25vw,100dvh)}
+.travelling .pinboard{position:sticky;top:var(--offset,0px);min-height:100svh;overflow:clip;isolation:isolate}
+.travelling .cover{min-height:max(56.25vw,100svh)}
 .travelling .distance{display:block;height:clamp(1150px,264svh,3370px)}
-.travelling .passage,.travelling .flight{display:block;position:absolute;inset:auto 0 0;width:100%;height:100dvh;pointer-events:none}
+.travelling .pinboard::after{content:'';display:block;height:calc(100lvh - 100svh)}
+.travelling .passage,.travelling .flight{display:block;position:absolute;inset:auto 0 0;width:100%;height:100lvh;pointer-events:none}
 .passage{isolation:isolate;color:white;overflow:hidden;visibility:hidden;z-index:3;--accent:var(--mint)}
 .travelling .passage.engaged{pointer-events:auto}
 .flight{z-index:5}
@@ -17,9 +18,10 @@ html.travelling .journey{isolation:isolate}
 .scene{overflow:hidden;background:var(--deep);visibility:hidden;pointer-events:none;--key:#3bf6d6;--tint:#04637555}
 .scene.space{--key:#ffc069;--tint:#cc621f42}
 .scene.gallery{--key:#b9afff;--tint:#665ece60}
-.footage{object-fit:cover;height:100%;width:100%;position:absolute;inset:0}
+:is(.footage,.film-still){object-fit:cover;height:100%;width:100%;position:absolute;inset:0}
+.film-still{pointer-events:none;transition:opacity .42s ease-in-out}
 .footage-layer{overflow:hidden}
-.footage-layer .footage{filter:saturate(1.05) contrast(1.05)}
+.footage-layer :is(.footage,.film-still){filter:saturate(1.05) contrast(1.05)}
 .scene-shade{background:linear-gradient(180deg,#001323b0 0%,transparent 25%,#00132313 60%,#001425ee 100%),linear-gradient(90deg,transparent 0%,#00132300 21%,#00182cb3 52%,#00182cef 79%,#001326 100%)}
 .scene-shade:after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 97% 54%,var(--tint),transparent 42%);mix-blend-mode:screen;opacity:.72}
 .space .scene-shade{transform:scaleX(-1)}
@@ -35,6 +37,7 @@ html.travelling .journey{isolation:isolate}
 .caption h2 span,.caption h2 em{display:block}
 .caption h2 em{color:var(--key)}
 .caption p{margin-top:clamp(18px,1.9vw,38px);max-width:22em;text-wrap:pretty;color:#f1f8fb;line-height:1.4;font-size:clamp(18px,1.52vw,28px);font-weight:420;letter-spacing:-.014em}
+.scene-ui,.scene-text{bottom:auto;height:100svh}
 .scene-ui{z-index:2;display:flex;flex-direction:column;justify-content:space-between;padding-block:clamp(20px,4.2svh,72px);pointer-events:none}
 .scene-ui a,.scene-ui button{pointer-events:auto}
 .passage[inert] .scene-ui *{pointer-events:none}
@@ -73,7 +76,7 @@ html.travelling .journey{isolation:isolate}
 .studio .hold{position:absolute;right:4%;bottom:7%}
 .travelling .lesson-film{display:block;isolation:isolate;position:relative;padding-top:clamp(22px,6vw,110px);overflow:clip;background:linear-gradient(var(--paper) 0%,var(--paper) 63%,#012137 63%)}
 .lesson-window{height:clamp(340px,56svh,770px);width:100%;position:relative;background:var(--deep);overflow:hidden}
-.lesson-window .footage{width:83%;left:auto;object-position:50% 40%}
+.lesson-window :is(.footage,.film-still){width:83%;left:auto;object-position:50% 40%}
 .lesson-window:after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,#012137,transparent 34%),linear-gradient(90deg,#001526 8%,#002538 17%,#002538c7 30%,transparent 74%)}
 .crossing{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
 .band-copy{position:relative;display:flex;gap:2.1vw;align-items:center;height:100%;z-index:1;color:white}
@@ -87,6 +90,20 @@ html.travelling .journey{isolation:isolate}
 .travelling .lesson-list li{transform-origin:20% center}
 .travelling .tour{perspective:1400px}
 .travelling .cinema{transform-origin:100% center}
+.travelling .passage .transport,.travelling .passage .scene-text{transform:translateY(var(--expanded,0px));transition:transform .28s ease-out}
+.transport .index b,.track button{transition:color .35s ease}
+.forward,.track i:before{transition:background-color .35s ease}
+@media (pointer:coarse){
+ .footage-layer :is(.footage,.film-still){filter:none}
+ .jump-program,.hold{backdrop-filter:none;background:#001629b8}
+ .passage .scene-shade:after{mix-blend-mode:normal;opacity:.5}
+}
+@media (orientation:portrait){
+ .travelling .passage .scene-text{transform:translateY(calc(var(--expanded,0px) * .55))}
+}
+@media (orientation:landscape){
+ .travelling .passage .scene-text{transform:translateY(calc(var(--expanded,0px) * .45))}
+}
 .building-window{height:100%;overflow:hidden;border-radius:26px;position:relative}
 .building-window .building{margin-top:0;border-radius:0}
 .travelling .building-window:after{content:'';position:absolute;inset:auto 0 var(--shutter,100%);height:3px;background:#d9fffa;box-shadow:0 0 20px 6px #00f1ff91;opacity:var(--edge,0)}
@@ -101,11 +118,13 @@ html.travelling .journey{isolation:isolate}
  .track{margin-inline:0}
 }
 @media(max-aspect-ratio:1/1),(max-width:700px) and (min-height:560px){
- .travelling .cover{min-height:100dvh}
+ .travelling .cover{min-height:100svh}
  .travelling .hero{margin-block:auto}
  .scene-shade,.space .scene-shade,.gallery .scene-shade{transform:none;background:linear-gradient(180deg,#001026af,transparent 20%,#00132905 36%,#001527ed 68%,#001325 100%)}
  .scene-shade:after{background:radial-gradient(ellipse at 12% 89%,var(--tint),transparent 63%)}
- .footage-layer{bottom:29%}
+ .footage-layer{bottom:auto;height:72svh}
+ .scene-shade{height:100svh}
+ .scene{background:#001325}
  .scene .scene-text{justify-content:start;align-items:end;padding-bottom:clamp(122px,18svh,210px)}
  .caption{width:100%}
  .caption h2{font-size:min(12vw,8.7svh,88px)}
@@ -116,12 +135,12 @@ html.travelling .journey{isolation:isolate}
  .index{font-size:15px;gap:.48em}
  .index b{font-size:2em}
  .hold,.forward{width:42px;height:42px}
- .lab video{object-position:22% center}
- .space video{object-position:65% center}
- .gallery video{object-position:51% center}
+ .lab :is(video,.film-still){object-position:22% center}
+ .space :is(video,.film-still){object-position:65% center}
+ .gallery :is(video,.film-still){object-position:51% center}
  .transport{gap:14px}
  .lesson-window{height:clamp(360px,59svh,650px)}
- .lesson-window .footage{width:100%;object-position:center}
+ .lesson-window :is(.footage,.film-still){width:100%;object-position:center}
  .lesson-window:after{background:linear-gradient(0deg,#012137 0%,#00162794 25%,transparent 70%)}
  .band-copy{align-items:flex-end;padding-bottom:6svh;gap:4vw}
  .band-copy strong{font-size:clamp(118px,29vw,220px)}

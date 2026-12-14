@@ -47,7 +47,7 @@ try {
 } catch { /* Выбор урока доступен и без локального хранилища. */ }
 const $=s=>document.querySelector(s);
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-const modal=$('#film'),trailer=$('#trailer');
+const trailer=$('#trailer');
 const cover=$('.cover'),screenEl=$('.screen');
 const chapters=[...document.querySelectorAll('.chapter')];
 const steps=[...document.querySelectorAll('.steps button')];
@@ -63,7 +63,7 @@ function label(button,hold,yes,no){
   button.setAttribute('aria-label',button.title);
 }
 function playFrame(){
-  const allowed=inShow&&!modal.open&&!document.hidden&&!stopped;
+  const allowed=inShow&&!document.hidden&&!stopped;
   chapters[active].classList.toggle('running',allowed);
   label(freeze,stopped,'Продолжить показ','Приостановить показ');
   label(motion,paused,'Включить анимацию','Приостановить анимацию');
@@ -75,7 +75,7 @@ function playFrame(){
   }
   cancelAnimationFrame(frameId);
   previous=0;
-  if((inHero&&!paused&&!document.documentElement.classList.contains('within-film')||allowed&&advance)&&!modal.open&&!document.hidden)frameId=requestAnimationFrame(tick);
+  if((inHero&&!paused&&!document.documentElement.classList.contains('within-film')||allowed&&advance)&&!document.hidden)frameId=requestAnimationFrame(tick);
   if(paused)ctx.clearRect(0,0,W,H);
 }
 function activate(i,manual=false){
@@ -127,19 +127,32 @@ const reveal=new IntersectionObserver(entries=>{
 },{rootMargin:'0px 0px -2% 0px'});
 document.querySelectorAll('.reveal').forEach(el=>reveal.observe(el));
 document.addEventListener('visibilitychange',playFrame);
-$('.show-film').onclick=e=>{
-  if(!modal.showModal||!trailer.canPlayType('video/mp4')||e.metaKey||e.ctrlKey)return;
-  e.preventDefault();modal.showModal();playFrame();
-  trailer.currentTime=0;trailer.volume=.65;
-  trailer.play().catch(()=>{trailer.controls=true});
-};
-modal.addEventListener('close',()=>{trailer.pause();playFrame()});
-$('.close').onclick=()=>modal.close();
-modal.addEventListener('click',e=>{
-  if(e.target!==modal)return;
-  const r=modal.getBoundingClientRect();
-  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close();
+/* Original film, with its own audio and native controls, in the programme. */
+let inProgramme=false,autoStart=true;
+function syncTrailer(){
+  if(!inProgramme||document.hidden){
+    if(!trailer.paused)trailer.pause();
+    return;
+  }
+  if(!paused&&autoStart&&trailer.muted&&trailer.paused&&!trailer.ended){
+    trailer.play().catch(()=>{}); // Native controls stay available in power-saving mode.
+  }
+}
+trailer.addEventListener('pause',()=>{
+  if(inProgramme&&!document.hidden&&!paused)autoStart=false;
 });
+trailer.addEventListener('ended',()=>{autoStart=false});
+trailer.addEventListener('play',()=>{if(inProgramme&&!paused)autoStart=trailer.muted});
+trailer.addEventListener('volumechange',()=>{if(!trailer.muted)autoStart=false});
+new IntersectionObserver(([entry])=>{
+  if(entry.intersectionRatio>=.38)inProgramme=true;
+  else if(entry.intersectionRatio<.08)inProgramme=false;
+  else return;
+  syncTrailer();
+},{threshold:[0,.08,.38]}).observe(trailer);
+document.addEventListener('visibilitychange',syncTrailer);
+motion.addEventListener('click',syncTrailer);
+reduced.addEventListener('change',()=>{if(paused)trailer.pause();else syncTrailer()});
 let jumping=false;
 document.querySelectorAll('a[href^="#"]').forEach(link=>link.addEventListener('click',async e=>{
   if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.defaultPrevented)return;
@@ -147,7 +160,6 @@ document.querySelectorAll('a[href^="#"]').forEach(link=>link.addEventListener('c
   if(!target)return;
   e.preventDefault();
   if(jumping)return;
-  if(modal.open)modal.close();
   toggle(false);
   const move=()=>{
     if(location.hash!==link.hash)history.pushState(null,'',link.hash);
