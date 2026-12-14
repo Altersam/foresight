@@ -1,4 +1,4 @@
-﻿'use strict';
+'use strict';
 document.body.classList.add('ready');
 const menu = document.querySelector('.menu-button');
 const nav = document.getElementById('nav');
@@ -75,7 +75,7 @@ function playFrame(){
   }
   cancelAnimationFrame(frameId);
   previous=0;
-  if((inHero&&!paused||allowed&&advance)&&!modal.open&&!document.hidden)frameId=requestAnimationFrame(tick);
+  if((inHero&&!paused&&!document.documentElement.classList.contains('within-film')||allowed&&advance)&&!modal.open&&!document.hidden)frameId=requestAnimationFrame(tick);
   if(paused)ctx.clearRect(0,0,W,H);
 }
 function activate(i,manual=false){
@@ -224,7 +224,7 @@ function light(t){
 }
 function tick(now){
   const dt=previous?Math.min(70,now-previous):0;previous=now;
-  if(inHero&&!paused){
+  if(inHero&&!paused&&!document.documentElement.classList.contains('within-film')){
     const last=Math.floor(lightTime*30);
     lightTime+=dt/1000;
     if(Math.floor(lightTime*30)!==last)light(lightTime);

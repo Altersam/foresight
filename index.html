@@ -21,12 +21,16 @@
   <link rel="preload" href="assets/city.webp" as="image">
   <link rel="stylesheet" href="assets/fonts/fonts.css">
   <link rel="stylesheet" href="style.css?v=2">
-  <script defer src="invitation.js?v=2"></script>
+  <link rel="stylesheet" href="journey.css?v=3">
+  <script defer src="invitation.js?v=3"></script>
+  <script defer src="journey.js?v=3"></script>
 </head>
 <body>
   <a class="skip" href="#program">К программе</a>
   <main>
-    <section class="cover" id="top" aria-labelledby="title">
+    <div class="journey" id="top">
+    <div class="pinboard">
+    <section class="cover" aria-labelledby="title">
       <div class="art" aria-hidden="true">
         <div class="city"><img src="assets/city.webp" fetchpriority="high" width="1672" height="941" alt=""><canvas id="aurora"></canvas></div>
       </div>
@@ -56,9 +60,62 @@
       </div>
       <div class="cover-foot wrap">
         <a href="#program"><svg class="icon down" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18m-7-7 7 7 7-7"/></svg>Программа дня</a>
+        <button type="button" class="dive" aria-label="Листать к видеоанонсам"><span class="scroll-symbol" aria-hidden="true"><i></i></span>Листайте вниз</button>
         <button type="button" class="motion" aria-label="Приостановить анимацию" title="Приостановить анимацию"><svg class="icon play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4.7a1.4 1.4 0 0 1 2.1-1.2l12.1 7.3a1.4 1.4 0 0 1 0 2.4L8.1 20.5A1.4 1.4 0 0 1 6 19.3Z"/></svg><svg class="icon pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg></button>
       </div>
     </section>
+    <section class="passage" aria-label="Видеоанонсы" inert>
+      <article class="scene lab" aria-hidden="true">
+        <div class="footage-layer"><video class="footage" muted playsinline loop preload="none" disablepictureinpicture aria-hidden="true" poster="assets/scroll/lab.webp" data-src="assets/scroll/lab.mp4"></video></div>
+        <div class="scene-shade"></div>
+        <div class="scene-text wrap">
+          <div class="caption"><div class="scene-label"><i class="rays" aria-hidden="true"></i>Центр искусственного интеллекта</div>
+            <h2><span>Чему учить</span> <em>в эпоху ИИ?</em></h2>
+            <p>За 10 минут вы узнаете, как устроен Центр ИИ в Лицее.</p>
+          </div>
+        </div>
+      </article>
+      <article class="scene space" aria-hidden="true">
+        <div class="footage-layer"><video class="footage" muted playsinline loop preload="none" disablepictureinpicture aria-hidden="true" poster="assets/scroll/space.webp" data-src="assets/scroll/space.mp4"></video></div>
+        <div class="scene-shade"></div>
+        <div class="scene-text wrap">
+          <div class="caption"><div class="scene-label"><i class="rays" aria-hidden="true"></i>Виртуальная реальность</div>
+            <h2><span>VR-урок</span> <em>«Артерия»</em></h2>
+            <p>В этот раз за партой — вы. Наденьте VR-шлем и пройдите часть урока вместе с педагогами.</p>
+          </div>
+        </div>
+      </article>
+      <article class="scene gallery" aria-hidden="true">
+        <div class="footage-layer"><video class="footage" muted playsinline loop preload="none" disablepictureinpicture aria-hidden="true" poster="assets/scroll/gallery.webp" data-src="assets/scroll/gallery.mp4"></video></div>
+        <div class="scene-shade"></div>
+        <div class="scene-text wrap">
+          <div class="caption"><div class="scene-label"><i class="rays" aria-hidden="true"></i>Иммерсивное пространство</div>
+            <h2><span>«Открытый</span> <em>мир»</em></h2>
+            <p>Как стены класса превращаются в картинную галерею? Загляните за кулисы иммерсивного урока.</p>
+          </div>
+        </div>
+      </article>
+      <div class="scene-ui wrap">
+        <div class="story-top">
+          <a href="#top" class="home-link" aria-label="К обложке"><img width="39" height="62" src="assets/lyceum-white.png" alt=""><span>Форсайт <b>образования</b></span></a>
+          <a href="#program" class="jump-program">К программе <svg class="icon down" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a>
+        </div>
+        <div class="transport">
+          <div class="index" aria-hidden="true"><b>01</b><span>/ 03</span></div>
+          <div class="track" role="group" aria-label="Выбрать анонс">
+            <button type="button" data-spot="0" aria-label="Центр ИИ"><span>Центр ИИ</span><i></i></button>
+            <button type="button" data-spot="1" aria-label="VR-урок"><span>VR-урок</span><i></i></button>
+            <button type="button" data-spot="2" aria-label="Открытый мир"><span>Открытый мир</span><i></i></button>
+          </div>
+          <button type="button" class="hold" aria-label="Приостановить видео"><svg class="icon play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4.7a1.4 1.4 0 0 1 2.1-1.2l12.1 7.3a1.4 1.4 0 0 1 0 2.4L8.1 20.5A1.4 1.4 0 0 1 6 19.3Z"/></svg><svg class="icon pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg></button>
+          <button type="button" class="forward" aria-label="Дальше"><svg class="icon down" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></button>
+        </div>
+      </div>
+    </section>
+    <canvas class="flight" aria-hidden="true"></canvas>
+    </div>
+    <div class="distance" aria-hidden="true"></div>
+    </div>
     <section class="program wrap" id="program" aria-labelledby="agenda">
       <div class="program-top reveal">
         <div><div class="eyebrow"><i class="rays" aria-hidden="true"></i>4 февраля · четверг</div>
@@ -112,6 +169,13 @@
         </ol>
       </div>
     </section>
+    <div class="lesson-film" aria-label="Кадры с уроков Лицея">
+      <div class="lesson-window">
+        <video class="footage" muted playsinline loop preload="none" disablepictureinpicture aria-hidden="true" poster="assets/scroll/classroom.webp" data-src="assets/scroll/classroom.mp4"></video>
+        <div class="band-copy wrap"><strong>7</strong><span>уроков<br>на выбор</span><button type="button" class="hold" aria-label="Приостановить видео"><svg class="icon play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4.7a1.4 1.4 0 0 1 2.1-1.2l12.1 7.3a1.4 1.4 0 0 1 0 2.4L8.1 20.5A1.4 1.4 0 0 1 6 19.3Z"/></svg><svg class="icon pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg></button></div>
+      </div>
+      <canvas class="crossing" aria-hidden="true"></canvas>
+    </div>
     <section class="lessons" id="lessons" aria-labelledby="lessonHeading">
       <div class="wrap split reveal">
         <div class="intro">
@@ -170,12 +234,12 @@
       </div>
     </section>
     <section class="feedback wrap split reveal" aria-labelledby="discussion">
-      <div><div class="kicker">Блок 3 <span>30 минут</span></div>
-        <h2 id="discussion">Общее <em>обсуждение</em></h2></div>
-      <div>
+      <div class="response"><div class="kicker">Блок 3 <span>30 минут</span></div>
+        <h2 id="discussion">Общее <em>обсуждение</em></h2>
         <p>После уроков вернёмся в студию. Обсудим с преподавателями Лицея, какие приёмы можно использовать в вашем предуниверсарии.</p>
         <p class="place"><svg class="icon pin" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-6 10-8 12-2-2-8-7-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg>Студия TED Talks</p>
       </div>
+      <div class="studio"><video class="footage" muted playsinline loop preload="none" disablepictureinpicture aria-hidden="true" poster="assets/scroll/talk.webp" data-src="assets/scroll/talk.mp4"></video><button type="button" class="hold" aria-label="Приостановить видео"><svg class="icon play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4.7a1.4 1.4 0 0 1 2.1-1.2l12.1 7.3a1.4 1.4 0 0 1 0 2.4L8.1 20.5A1.4 1.4 0 0 1 6 19.3Z"/></svg><svg class="icon pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg></button></div>
     </section>
     <section id="venue" class="venue wrap reveal" aria-labelledby="directions">
       <div class="address">
@@ -186,7 +250,7 @@
         <p>Ближайшие станции метро — «Динамо» (выход 1) и «Петровский парк» (выход 5).</p>
         <a class="primary" href="https://yandex.ru/maps/213/moscow/?text=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D0%9B%D0%B5%D0%BD%D0%B8%D0%BD%D0%B3%D1%80%D0%B0%D0%B4%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BF%D1%80%D0%BE%D1%81%D0%BF%D0%B5%D0%BA%D1%82%2C%2049%2F2%2C%20%D0%A4%D0%B8%D0%BD%D0%B0%D0%BD%D1%81%D0%BE%D0%B2%D1%8B%D0%B9%20%D1%83%D0%BD%D0%B8%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D1%82%D0%B5%D1%82" target="_blank" rel="noopener noreferrer">Вход на Яндекс Картах <svg class="icon next" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
       </div>
-      <img class="building" loading="lazy" width="1672" height="941" src="assets/university.webp" alt="Главный вход Финансового университета на Ленинградском проспекте, зимняя иллюстрация">
+      <div class="building-window"><img class="building" loading="lazy" width="1672" height="941" src="assets/university.webp" alt="Главный вход Финансового университета на Ленинградском проспекте, зимняя иллюстрация"></div>
     </section>
   </main>
   <footer>
