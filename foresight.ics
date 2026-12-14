@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Lyceum//Foresight 2027//RU
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:foresight-20270204@altersam.github.io
+DTSTAMP:20261214T100823Z
+DTSTART:20270204T080000Z
+DTEND:20270204T110000Z
+SUMMARY:Форсайт образования · Лицей Финансо
+ вого университета
+LOCATION:Лицей Финансового университета\, Мо
+ сква\, Ленинградский проспект\, 51/4
+DESCRIPTION:Предуниверсарий как пространство 
+ формирования общества будущего.\nНачало 
+ в 11:00 в студии TED Talks. Открытые уроки с 12:25 
+ до 13:10.\nГлавный вход в университет — Лен
+ инградский проспект\, 49/2.\nПрограмма: https:/
+ /altersam.github.io/foresight/
+URL:https://altersam.github.io/foresight/
+END:VEVENT
+END:VCALENDAR
