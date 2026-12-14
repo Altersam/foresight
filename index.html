@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Форсайт образования · 4 февраля 2027 · Лицей Финансового университета</title>
   <meta name="description" content="Приглашение в Лицей Финансового университета. 4 февраля 2027 года с 11:00 до 14:00 в Москве. Предуниверсарий как пространство формирования общества будущего.">
-  <meta name="theme-color" content="#fcf5ec">
+  <meta name="theme-color" content="#001629">
   <meta name="robots" content="noindex, noarchive">
   <link rel="canonical" href="https://altersam.github.io/foresight/">
   <meta property="og:url" content="https://altersam.github.io/foresight/">
@@ -13,23 +13,25 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="Форсайт образования · Приглашение в Лицей">
   <meta property="og:description" content="4 февраля 2027 · 11:00–14:00 · Москва. Предуниверсарий как пространство формирования общества будущего.">
-  <meta property="og:image" content="https://altersam.github.io/foresight/assets/preview.jpg">
+  <meta property="og:image" content="https://altersam.github.io/foresight/assets/preview-2027.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/lyceum.png">
-  <link rel="preload" href="assets/cover.webp" as="image">
+  <link rel="preload" href="assets/city.webp" as="image">
   <link rel="stylesheet" href="assets/fonts/fonts.css">
-  <link rel="stylesheet" href="style.css">
-  <script defer src="invitation.js"></script>
+  <link rel="stylesheet" href="style.css?v=2">
+  <script defer src="invitation.js?v=2"></script>
 </head>
 <body>
   <a class="skip" href="#program">К программе</a>
   <main>
     <section class="cover" id="top" aria-labelledby="title">
-      <div class="art"><img src="assets/cover.webp" fetchpriority="high" width="1672" height="941" alt="Зимняя Москва и Лицей будущего в форме раскрытой книги"></div>
+      <div class="art" aria-hidden="true">
+        <div class="city"><img src="assets/city.webp" fetchpriority="high" width="1672" height="941" alt=""><canvas id="aurora"></canvas></div>
+      </div>
       <header class="wrap">
-        <a class="brand" href="#top"><img width="39" height="62" src="assets/lyceum.png" alt=""><span>Лицей<small>Финансового университета</small></span></a>
+        <a class="brand" href="#top"><img width="39" height="62" src="assets/lyceum-white.png" alt=""><span>Лицей<small>Финансового университета</small></span></a>
         <nav id="nav" aria-label="Разделы приглашения">
           <a href="#program">Программа</a>
           <a href="#lessons">Открытые уроки</a>
@@ -39,52 +41,79 @@
         <button class="menu-button" aria-label="Меню" aria-controls="nav" aria-expanded="false"><svg class="icon menu" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h18M3 16h18"/></svg><svg class="icon cross" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19"/></svg></button>
       </header>
       <div class="hero wrap">
-        <div class="eyebrow">Приглашение</div>
-        <h1 id="title">Форсайт <em>образования</em></h1>
+        <div class="eyebrow"><i class="rays" aria-hidden="true"></i>Приглашение</div>
+        <h1 id="title"><span>Форсайт</span> <em>образования</em></h1>
         <p class="theme">Предуниверсарий как пространство<br>формирования общества будущего</p>
         <div class="facts">
           <time datetime="2027-02-04"><svg class="icon date" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4m8-4v4M8 14h.1m3.9 0h.1m3.9 0h.1M8 17.5h.1m3.9 0h.1"/></svg>4 февраля 2027</time>
           <span><svg class="icon clock" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.3"/><path d="M12 6.5V12l4 2.5"/></svg>11:00–14:00</span>
+          <a href="#venue"><svg class="icon pin" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-6 10-8 12-2-2-8-7-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg>Москва</a>
         </div>
-        <a href="#venue" class="location"><svg class="icon pin" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-6 10-8 12-2-2-8-7-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg>Москва, Лицей Финансового университета</a>
         <div class="actions">
-          <a href="#program" class="primary">Программа дня <svg class="icon down" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a>
-          <a href="foresight.ics" class="calendar-link" download><svg class="icon calendar" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11V8a3 3 0 0 0-3-3H6a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h6M3 10h17M8 3v4m7-4v4M18 14v8m-4-4h8"/></svg><span>В календарь</span></a>
+          <a class="primary show-film" href="assets/foresight.mp4" aria-haspopup="dialog"><svg class="icon play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4.7a1.4 1.4 0 0 1 2.1-1.2l12.1 7.3a1.4 1.4 0 0 1 0 2.4L8.1 20.5A1.4 1.4 0 0 1 6 19.3Z"/></svg>Смотреть анонс <small>0:24</small></a>
+          <a href="foresight.ics" class="calendar-link" download><svg class="icon calendar" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11V8a3 3 0 0 0-3-3H6a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h6M3 10h17M8 3v4m7-4v4M18 14v8m-4-4h8"/></svg>В календарь</a>
         </div>
       </div>
-    </section>
-    <section class="letter wrap" aria-labelledby="invitation">
-      <h2 id="invitation"><em>Уважаемые коллеги!</em></h2>
-      <p>Приглашаем руководителей московских предуниверсариев и представителей Департамента образования и науки города Москвы в Лицей Финансового университета.</p>
-      <p>Как технологии меняют привычный урок? Предлагаем поучаствовать в VR-уроке, побывать на занятиях и обсудить, какие практики пригодятся в вашем предуниверсарии.</p>
-    </section>
-    <section class="program wrap split" id="program" aria-labelledby="agenda">
-      <div class="intro">
-        <div class="eyebrow">Четверг, 4 февраля</div>
-        <h2 id="agenda">Программа <em>дня</em></h2>
-        <img src="assets/book.webp" loading="lazy" alt="" width="1254" height="1254" class="book">
+      <div class="cover-foot wrap">
+        <a href="#program"><svg class="icon down" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18m-7-7 7 7 7-7"/></svg>Программа дня</a>
+        <button type="button" class="motion" aria-label="Приостановить анимацию" title="Приостановить анимацию"><svg class="icon play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4.7a1.4 1.4 0 0 1 2.1-1.2l12.1 7.3a1.4 1.4 0 0 1 0 2.4L8.1 20.5A1.4 1.4 0 0 1 6 19.3Z"/></svg><svg class="icon pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg></button>
       </div>
-      <div class="agenda">
-        <article class="opening">
-          <div class="kicker">11:00 <span>15 минут</span></div>
-          <h3>Открытие встречи</h3>
-          <p>Ирина Валентиновна Сивцова, директор Лицея, представит тему дня «Предуниверсарий как пространство формирования общества будущего».</p>
-          <p class="place"><svg class="icon pin" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-6 10-8 12-2-2-8-7-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg>Студия TED Talks</p>
-        </article>
-        <article class="tour">
+    </section>
+    <section class="program wrap" id="program" aria-labelledby="agenda">
+      <div class="program-top reveal">
+        <div><div class="eyebrow"><i class="rays" aria-hidden="true"></i>4 февраля · четверг</div>
+          <h2 id="agenda">Программа <em>дня</em></h2></div>
+        <p>Лицей Финансового университета приглашает руководителей московских предуниверсариев и представителей Департамента образования и науки города Москвы.</p>
+      </div>
+      <div class="opening reveal">
+        <div class="time">11:00 <span>15 минут</span></div>
+        <div><h3>Открытие встречи</h3>
+        <p>Ирина Валентиновна Сивцова, директор Лицея, представит тему дня «Предуниверсарий как пространство формирования общества будущего».</p></div>
+        <span class="place"><svg class="icon pin" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-6 10-8 12-2-2-8-7-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg>Студия TED Talks</span>
+      </div>
+      <div class="tour reveal">
+        <div class="tour-heading">
           <div class="kicker">Блок 1 <span>60 минут</span></div>
           <h3>Технологии на уроке</h3>
-          <ol>
-            <li><div><h4>Центр искусственного интеллекта</h4><p>М. Л. Алиева и С. А. Алиев представят работу центра.</p></div><span>10 мин</span></li>
-            <li><div><h4>Иммерсивный урок «Артерия»</h4><p>В VR-секции гости сами станут участниками урока.</p></div><span>10 мин</span></li>
-            <li><div><h4>«Открытый мир»</h4><p>И. В. Сивцова, М. Л. Алиева и С. А. Алиев расскажут, как создают сценарии и какое оборудование используют. Посмотрим фрагмент видео «Лиля».</p></div><span>20 мин</span></li>
-            <li><div><h4>Методическая секция</h4><p>В студии TED Talks И. В. Сивцова и С. А. Алиев покажут, как работать с дашбордом.</p></div><span>20 мин</span></li>
-          </ol>
-        </article>
+        </div>
+        <div class="cinema" role="group" aria-label="Кадры из Лицея">
+          <div class="screen">
+            <video class="reel active" preload="none" poster="assets/ai.webp" data-src="assets/ai.mp4" muted playsinline loop aria-label="Занятие в компьютерном классе Лицея"></video>
+            <video class="reel" preload="none" poster="assets/vr.webp" data-src="assets/vr.mp4" muted playsinline loop aria-label="Участники занятия в VR-шлемах"></video>
+            <video class="reel" preload="none" poster="assets/world.webp" data-src="assets/world.mp4" muted playsinline loop aria-label="Проекции на стенах иммерсивного зала"></video>
+            <video class="reel" preload="none" poster="assets/ted.webp" data-src="assets/ted.mp4" muted playsinline loop aria-label="Сцена и экраны студии TED Talks"></video>
+            <div class="scan"></div>
+            <div class="description"><span>Кадры из Лицея</span><strong id="clip-name">Центр ИИ</strong></div>
+            <button type="button" class="freeze" aria-label="Приостановить показ"><svg class="icon play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4.7a1.4 1.4 0 0 1 2.1-1.2l12.1 7.3a1.4 1.4 0 0 1 0 2.4L8.1 20.5A1.4 1.4 0 0 1 6 19.3Z"/></svg><svg class="icon pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg></button>
+            <div class="steps"><button type="button" aria-label="Показать фрагмент «Центр ИИ»"><i></i></button><button type="button" aria-label="Показать фрагмент «Виртуальная реальность»"><i></i></button><button type="button" aria-label="Показать фрагмент «Открытый мир»"><i></i></button><button type="button" aria-label="Показать фрагмент «Студия TED Talks»"><i></i></button></div>
+          </div>
+        </div>
+        <ol class="chapters">
+          <li><button type="button" class="chapter" data-label="Центр ИИ" aria-pressed="true">
+            <span class="cue"><svg class="icon play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4.7a1.4 1.4 0 0 1 2.1-1.2l12.1 7.3a1.4 1.4 0 0 1 0 2.4L8.1 20.5A1.4 1.4 0 0 1 6 19.3Z"/></svg></span>
+            <span class="topic"><b>Центр искусственного интеллекта</b><span>М. Л. Алиева и С. А. Алиев представят работу центра.</span></span>
+            <span class="minutes">10 мин</span>
+          </button></li>
+          <li><button type="button" class="chapter" data-label="Виртуальная реальность" aria-pressed="false">
+            <span class="cue"><svg class="icon play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4.7a1.4 1.4 0 0 1 2.1-1.2l12.1 7.3a1.4 1.4 0 0 1 0 2.4L8.1 20.5A1.4 1.4 0 0 1 6 19.3Z"/></svg></span>
+            <span class="topic"><b>VR-урок «Артерия»</b><span>Наденьте VR-шлем и пройдите часть иммерсивного урока вместе с педагогами.</span></span>
+            <span class="minutes">10 мин</span>
+          </button></li>
+          <li><button type="button" class="chapter" data-label="Открытый мир" aria-pressed="false">
+            <span class="cue"><svg class="icon play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4.7a1.4 1.4 0 0 1 2.1-1.2l12.1 7.3a1.4 1.4 0 0 1 0 2.4L8.1 20.5A1.4 1.4 0 0 1 6 19.3Z"/></svg></span>
+            <span class="topic"><b>«Открытый мир»</b><span>И. В. Сивцова, М. Л. Алиева и С. А. Алиев покажут фрагмент видео «Лиля» и расскажут о сценариях и оборудовании.</span></span>
+            <span class="minutes">20 мин</span>
+          </button></li>
+          <li><button type="button" class="chapter" data-label="Студия TED Talks" aria-pressed="false">
+            <span class="cue"><svg class="icon play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4.7a1.4 1.4 0 0 1 2.1-1.2l12.1 7.3a1.4 1.4 0 0 1 0 2.4L8.1 20.5A1.4 1.4 0 0 1 6 19.3Z"/></svg></span>
+            <span class="topic"><b>Методическая секция</b><span>В студии TED Talks И. В. Сивцова и С. А. Алиев покажут, как работать с дашбордом.</span></span>
+            <span class="minutes">20 мин</span>
+          </button></li>
+        </ol>
       </div>
     </section>
     <section class="lessons" id="lessons" aria-labelledby="lessonHeading">
-      <div class="wrap split">
+      <div class="wrap split reveal">
         <div class="intro">
           <div class="kicker">Блок 2 <span>45 минут</span></div>
           <h2 id="lessonHeading">Открытые <em>уроки</em></h2>
@@ -92,6 +121,7 @@
           <p>Все семь уроков проходят одновременно. <span class="interactive">Отметьте один, чтобы сохранить предмет и кабинет на этом устройстве.</span></p>
           <p class="coordinators">Блок ведут Е. А. Иванова и А. К. Кочергина.</p>
           <div id="selection" role="status" aria-live="polite"></div>
+          <img class="planes" width="1672" height="941" src="assets/planes.webp" alt="" loading="lazy">
         </div>
         <ul class="lesson-list">
           <li>
@@ -139,17 +169,17 @@
         </ul>
       </div>
     </section>
-    <section class="feedback wrap split" aria-labelledby="discussion">
+    <section class="feedback wrap split reveal" aria-labelledby="discussion">
       <div><div class="kicker">Блок 3 <span>30 минут</span></div>
         <h2 id="discussion">Общее <em>обсуждение</em></h2></div>
       <div>
-        <p>После уроков снова соберёмся в студии. Приглашаем всех участников поделиться впечатлениями и задать вопросы преподавателям Лицея.</p>
+        <p>После уроков вернёмся в студию. Обсудим с преподавателями Лицея, какие приёмы можно использовать в вашем предуниверсарии.</p>
         <p class="place"><svg class="icon pin" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-6 10-8 12-2-2-8-7-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg>Студия TED Talks</p>
       </div>
     </section>
-    <section id="venue" class="venue wrap" aria-labelledby="directions">
+    <section id="venue" class="venue wrap reveal" aria-labelledby="directions">
       <div class="address">
-        <div class="eyebrow">Москва</div>
+        <div class="eyebrow"><i class="rays" aria-hidden="true"></i>Москва</div>
         <h2 id="directions">Как <em>добраться</em></h2>
         <p><strong>Лицей Финансового университета</strong><br>Ленинградский проспект, 51/4</p>
         <p><strong>Главный вход в университет</strong><br>Ленинградский проспект, 49/2</p>
@@ -167,5 +197,11 @@
       <a class="to-top" href="#top" aria-label="К началу страницы"><svg class="icon up" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V3m-7 7 7-7 7 7"/></svg></a>
     </div>
   </footer>
+  <dialog id="film" aria-label="Анонс Форсайта образования">
+    <div class="bar"><strong>Форсайт образования</strong><a href="assets/foresight.mp4" download><svg class="icon file-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3M12 3v12m-5-5 5 5 5-5"/></svg><span>Скачать видео</span></a><button type="button" class="close" aria-label="Закрыть анонс"><svg class="icon cross" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19"/></svg></button></div>
+    <video id="trailer" controls playsinline preload="none" poster="assets/preview-2027.jpg" aria-label="Лицей за 24 секунды. Видеоряд с титрами и музыкой, без речи." src="assets/foresight.mp4"></video>
+    <a class="after-film" href="#program">Перейти к программе <svg class="icon down" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a>
+  </dialog>
+  <div class="curtain" aria-hidden="true"></div>
 </body>
 </html>
